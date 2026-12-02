@@ -77,14 +77,24 @@ dependencies {
 
 # 3rd-party Library
 ---
-透過 Gradle 與 Vpon Maven Repository 導入 Vpon SDK 時，Maven 會自動帶入所需的第三方相依套件（包含 `retrofit`、`kotlin-stdlib`、`kotlinx-coroutines-android`、`androidx.core:core-ktx`、`androidx.constraintlayout:constraintlayout` 與 `com.google.android.gms:play-services-appset`），無需手動加入。
+透過 Gradle 與 Vpon Maven Repository 導入 Vpon SDK 時，Gradle 會自動帶入以下相依套件，無需手動加入：
 
-但 `play-services-ads-identifier` 在 Vpon SDK 中為 `compileOnly` 相依，若您的專案尚未引入該套件（例如透過 `play-services-ads`），請在 App 層級的 `build.gradle` 中加入：
+* `com.squareup.retrofit2:retrofit`
+* `org.jetbrains.kotlin:kotlin-stdlib`
+* `org.jetbrains.kotlinx:kotlinx-coroutines-android`
+* `com.google.android.gms:play-services-appset`
+
+請在 App 層級的 `build.gradle` 中手動加入以下兩個套件：
+
+* `com.google.android.gms:play-services-ads-identifier` 18.1.0：在 Vpon SDK 中為 `compileOnly` 相依，若您的專案尚未引入該套件（例如透過 `play-services-ads`），請手動加入。
+* `androidx.constraintlayout:constraintlayout` 2.1.4 以上：若您的專案尚未引入該套件，請手動加入。
 
 ```groovy
 dependencies {
     // 若專案尚未引入 Google Play Services Ads Identifier，請手動加入
     implementation 'com.google.android.gms:play-services-ads-identifier:18.1.0'
+    // 若專案尚未引入 ConstraintLayout（2.1.4 以上），請手動加入
+    implementation 'androidx.constraintlayout:constraintlayout:2.1.4'
 }
 ```
 

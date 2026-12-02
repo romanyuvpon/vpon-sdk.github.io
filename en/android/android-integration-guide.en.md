@@ -83,14 +83,24 @@ Please check the build.gradle to see if the .jar / .aar file show in the depende
 
 # 3rd-party Library
 ---
-When integrating Vpon SDK via Gradle and Vpon's Maven repository, Gradle automatically resolves the SDK's transitive dependencies (such as `retrofit`, `kotlin-stdlib`, `kotlinx-coroutines-android`, `androidx.core:core-ktx`, `androidx.constraintlayout:constraintlayout`, and `com.google.android.gms:play-services-appset`). You do not need to declare them manually.
+When integrating Vpon SDK via Gradle and Vpon's Maven repository, Gradle automatically resolves the following dependencies. You do not need to declare them manually:
 
-However, `play-services-ads-identifier` is declared as `compileOnly` by Vpon SDK. If your app does not already include it (e.g., via `play-services-ads`), add it to your app-level `build.gradle`:
+* `com.squareup.retrofit2:retrofit`
+* `org.jetbrains.kotlin:kotlin-stdlib`
+* `org.jetbrains.kotlinx:kotlinx-coroutines-android`
+* `com.google.android.gms:play-services-appset`
+
+Please add the following two libraries to your app-level `build.gradle` manually:
+
+* `com.google.android.gms:play-services-ads-identifier` 18.1.0: declared as `compileOnly` by Vpon SDK. Add it if your app does not already include it (e.g., via `play-services-ads`).
+* `androidx.constraintlayout:constraintlayout` 2.1.4 or above: add it if your project does not already include it.
 
 ```groovy
 dependencies {
     // Required if your app does not already include Google Play Services Ads Identifier
     implementation 'com.google.android.gms:play-services-ads-identifier:18.1.0'
+    // Required if your project does not already include ConstraintLayout (2.1.4 or above)
+    implementation 'androidx.constraintlayout:constraintlayout:2.1.4'
 }
 ```
 
