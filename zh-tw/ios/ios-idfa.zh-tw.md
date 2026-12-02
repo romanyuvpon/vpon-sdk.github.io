@@ -35,7 +35,9 @@ lang:           "zh-tw"
 @import AppTrackingTransparency;
 
 [ATTrackingManager requestTrackingAuthorizationWithCompletionHandler:^(ATTrackingManagerAuthorizationStatus status) {
-    // 使用者完成授權選擇後，再開始載入廣告
+    dispatch_async(dispatch_get_main_queue(), ^{
+        // 使用者完成授權選擇後，再開始載入廣告
+    });
 }];
 ```
 
@@ -45,7 +47,9 @@ lang:           "zh-tw"
 import AppTrackingTransparency
 
 ATTrackingManager.requestTrackingAuthorization { status in
-    // 使用者完成授權選擇後，再開始載入廣告
+    DispatchQueue.main.async {
+        // 使用者完成授權選擇後，再開始載入廣告
+    }
 }
 ```
 

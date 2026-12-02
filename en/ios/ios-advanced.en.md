@@ -79,6 +79,28 @@ VponAdAudioManager.shared.noticeApplicationAudioDidEnded()
 
 
 ---
+# Location Data {#location}
+---
+Vpon SDK does not request location permission by itself. It uses the device location only when your app has already been granted location permission by the user. To stop Vpon SDK from accessing location data, disable the Location Manager when you initialize the SDK:
+
+### Objective-C
+
+```objc
+VponAdConfiguration *config = VponAdConfiguration.shared;
+config.logLevel = VponLogLevelDefault;
+config.locationManager.isEnable = NO;
+[config initializeSdk];
+```
+
+### Swift
+
+```swift
+let config = VponAdConfiguration.shared
+config.logLevel = .default
+config.locationManager.isEnable = false
+config.initializeSdk()
+```
+
 # Custom Ad Request Parameters
 ---
 Add the optional parameters below when setting up `VponAdRequest` to make Vpon deliver more ads precisely.
@@ -130,9 +152,6 @@ VponAdRequestConfiguration.shared.testDeviceIdentifiers = [ASIdentifierManager.s
 ---
 You can use `setContentUrl` and `setContentData` to send content information to Vpon via SDK.
 
->**Note:** `setContentUrl` and `setContentData` only available in Vpon SDK v5.1.1 and above.
-
-
 ### Objective-C
 
 ```objc
@@ -160,11 +179,11 @@ Please follow the instruction below to send the content information to Vpon if y
 
 Please check your SDK and Adapter version first if you are using AdMob / Google Ad Manager, the SDK and Adapter version must be:
 
-* `Vpon SDK v5.6.0` and above
-* `Vpon AdMob Adapter v2.1.0` and above
+* `Vpon SDK v5.8.0` and above
+* `Vpon AdMob Adapter v2.2.1` and above (Swift Package Manager)
 
 
-Please refer to the sample below if you are integrating Banner Ad or Interstitial Ad:
+Banner, Interstitial and Native ads all use the same `Extras` (`GADExtras` in Objective-C). Please refer to the sample below:
 
 ### Objective-C
 
@@ -191,38 +210,6 @@ request.register(extra)
 // Set content page url and data with an array of key-value
 ```
 
-For Native Ad, please note the Label you set for the custom event and refer to the sample below to integrate the ads:
-
-<img src="{{site.imgurl}}/AdMob_ContentLabel01.PNG" alt=""/>
-<!-- <img src="{{site.imgurl}}/AdMob_ContentLabel02.PNG" alt=""/> -->
-
-
-### Objective-C
-
-```objc
-GADRequest *request = [GADRequest request];
-GADCustomEventExtras *extra = [[GADCustomEventExtras alloc] init];
-[extra setExtras:@{
-        @"contentURL": @"https://www.google.com.tw/",
-        @"contentData": @{@"key1": @(1), @"key2": @(YES), @"key3": @"name", @"key4": @(123.31)}
-        } forLabel:@"vpon"];
-[request registerAdNetworkExtras:extra];
-// Set content page url and data with an array of key-value
-// forLabel string must be the same as the one you set for AdMob / GAM custom event
-```
-
-### Swift
-
-```swift
-import GoogleMobileAds
-
-let request = Request()
-let extra = CustomEventExtras()
-extra.setExtras(["contentURL": "https://www.vpon.com", "contentData": ["key1": "Admob", "key2": 1.2, "key3": true]], forLabel: "vpon")
-request.register(extra)
-// Set content page url and data with an array of key-value
-// forLabel string must be the same as the one you set for AdMob / GAM custom event
-```
 
 
 <!-- # Corona User

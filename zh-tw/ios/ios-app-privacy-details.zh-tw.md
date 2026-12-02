@@ -87,7 +87,7 @@ lang: "zh-tw"
 | <b>Data Type</b> | <b>Description</b> | <b>Vpon SDK Collect</b> | <b>Data Usage</b> |
 |:---|:---|:---:|:---|
 | 電子郵件或訊息 | 包括主旨行、寄件人、收件人以及電子郵件或訊息的內容 | N | |
-| 照片或影片 | 使用者的照片或影片 | Y | <b>Third-Party Advertising</b> <br> <br> 當需要提供多元廣告體驗（例如 VR）時，Vpon SDK 可能會要求使用者授權提供相機及照片的存取權。 |
+| 照片或影片 | 使用者的照片或影片 | N | Vpon SDK 不會收集或上傳使用者的照片或影片。部分 MRAID 素材可能透過 `storePicture` 將廣告圖片儲存至相簿（僅寫入且須經使用者授權，不會讀取或上傳相簿內容）。 <br> <br> <i>註：5.8.x 版的 `PrivacyInfo.xcprivacy` 仍保留 `PhotosorVideos` 宣告，因此 Xcode 產生的隱私權報告仍會列出此項。</i> |
 | 音訊資料 | 使用者語音或聲音的錄音資料 | N | |
 | 遊戲內容 | 例如使用者在遊戲中所產生的內容 | N | |
 | 客戶支援 | 使用者在客戶支援要求期間所產生的資料 | N | |
@@ -145,7 +145,7 @@ lang: "zh-tw"
 
 | <b>Data Type</b> | <b>Description</b> | <b>Vpon SDK Collect</b> | <b>Data Usage</b> |
 |:---|:---|:---:|:---|
-| 其他資料 | 未提及的任何資料類型 | Y | <b>Third-Party Advertising</b> <br> <br> Vpon SDK 可能會收集使用者的裝置型號及網路連線狀況等資料。 |
+| 其他資料 | 未提及的任何資料類型 | Y | <b>Third-Party Advertising</b> <br> <br> Vpon SDK 可能會在可用且取得授權的情況下，收集裝置型號、網路連線狀況、電信業者資料（行動國家代碼 MCC、行動網路代碼 MNC）、Wi-Fi SSID/BSSID，以及由裝置定位反查的地址資訊等資料。 |
 
 
 [App privacy details on the App Store]: https://developer.apple.com/app-store/app-privacy-details/

@@ -35,7 +35,9 @@ Call `ATTrackingManager.requestTrackingAuthorization` to display the system perm
 @import AppTrackingTransparency;
 
 [ATTrackingManager requestTrackingAuthorizationWithCompletionHandler:^(ATTrackingManagerAuthorizationStatus status) {
-    // Proceed to load ads after the authorization dialog is completed
+    dispatch_async(dispatch_get_main_queue(), ^{
+        // Proceed to load ads after the authorization dialog is completed
+    });
 }];
 ```
 
@@ -45,7 +47,9 @@ Call `ATTrackingManager.requestTrackingAuthorization` to display the system perm
 import AppTrackingTransparency
 
 ATTrackingManager.requestTrackingAuthorization { status in
-    // Proceed to load ads after the authorization dialog is completed
+    DispatchQueue.main.async {
+        // Proceed to load ads after the authorization dialog is completed
+    }
 }
 ```
 

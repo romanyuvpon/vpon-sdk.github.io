@@ -430,7 +430,5 @@ extension VponSdkNativeViewController: VponVideoControllerDelegate {
 
 [說明]: {{ site.baseurl }}/zh-tw/ios/registration/
 [使用 AdMob]: {{ site.baseurl }}/zh-tw/ios/mediation/admob/#customevent
-[使用 MoPub]: {{ site.baseurl }}/zh-tw/ios/mediation/mopub
-[使用 Smaato]: {{ site.baseurl }}/zh-tw/ios/native/mediation/smaato
 [原生廣告 - Table View]: {{site.baseurl}}/zh-tw/ios/native/table/
 [基本原生廣告]: #

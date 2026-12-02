@@ -34,6 +34,14 @@ Vpon iOS SDK 透過 **Swift Package Manager (SPM)** 發佈與安裝。
 ```swift
 dependencies: [
     .package(url: "https://github.com/vpon-sdk/VpadnSDK-iOS-SPM.git", from: "{{site.i_version}}"),
+],
+targets: [
+    .target(
+        name: "YourApp",
+        dependencies: [
+            .product(name: "VpadnSDKAdKit", package: "VpadnSDK-iOS-SPM"),
+        ]
+    ),
 ]
 ```
 
@@ -167,18 +175,28 @@ func application(_ application: UIApplication, didFinishLaunchingWithOptions lau
 # Usage Description
 ---
 
-Vpon SDK 支援多種表現形式廣告的呈現，為了展示特定類型廣告，以下為 Vpon SDK 中可能使用到的權限：
-    
+Vpon SDK 支援多種廣告表現形式。依您的 App 所支援的互動廣告功能而定，以下為 `Info.plist` 中可能相關的選填權限：
+
 ```xml
+<key>NSCalendarsWriteOnlyAccessUsageDescription</key>
+<string>用於在互動廣告獲得您的操作確認後，將活動資訊加入行事曆。</string>
 <key>NSCalendarsUsageDescription</key>
-<key>NSCameraUsageDescription</key>
+<string>用於在互動廣告獲得您的操作確認後，將活動資訊加入行事曆。</string>
 <key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
+<string>在您已授權定位權限的前提下，用於提供更貼近所在位置的廣告內容。</string>
 <key>NSLocationUsageDescription</key>
+<string>在您已授權定位權限的前提下，用於提供更貼近所在位置的廣告內容。</string>
 <key>NSLocationWhenInUseUsageDescription</key>
+<string>在您已授權定位權限的前提下，用於提供更貼近所在位置的廣告內容。</string>
 <key>NSPhotoLibraryUsageDescription</key>
+<string>用於在互動廣告需要儲存活動圖片時，將廣告圖片寫入相簿。</string>
 ```
 
->**Note:** 當您完成 Vpon SDK 的串接並將 App 送審 App Store 時，可能會需要針對上述權限功能的使用增加對應的描述，以 Calendar 為例，可以描述為：App 中有內容需要記錄在行事曆上
+>**Note:**
+>
+>* **定位（Location）：** Vpon SDK 不會自行向使用者彈出定位權限請求，僅在您的 App 本身已取得使用者定位授權時才會讀取裝置位置（亦可透過 `VponAdConfiguration.shared.locationManager.isEnable = false` 停用）。
+>* **相簿（Photo Library）：** `NSPhotoLibraryUsageDescription` 為選填，僅在需支援 MRAID `storePicture` 將廣告圖片存至相簿時才需要（僅寫入相簿，SDK 不會讀取或上傳使用者照片）。
+>* **行事曆（Calendar）：** `NSCalendarsWriteOnlyAccessUsageDescription`（iOS 17+）與 `NSCalendarsUsageDescription`（相容 iOS 16）為選填，僅在特定互動廣告需新增行事曆事件時使用。
 
 
 
@@ -208,7 +226,7 @@ iOS9 更新了安全條款 App Transport Security (ATS)，請參考 [iOS9 ATS] �
 [2]:{{ site.baseurl }}/zh-tw/ios/interstitial/
 [3]:{{ site.baseurl }}/zh-tw/ios/native/
 [4]:{{ site.baseurl }}/zh-tw/ios/mediation/
-[進階設定]:{{ site.baseurl }}/zh-tw/ios/advanced/#audio
+[進階設定]:{{ site.baseurl }}/zh-tw/ios/custom-request-params/#audio
 
 <!--
 1. 串接**橫幅廣告**時會進行`遮蔽偵測`，若部分廣告被遮蔽而使廣告無法通過遮蔽偵測，會無法顯示`didImpression`，請注意！看到 `didImpression`的log才是正確的串接完成。

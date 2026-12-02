@@ -35,6 +35,14 @@ Or add it directly in your `Package.swift`:
 ```swift
 dependencies: [
     .package(url: "https://github.com/vpon-sdk/VpadnSDK-iOS-SPM.git", from: "{{site.i_version}}"),
+],
+targets: [
+    .target(
+        name: "YourApp",
+        dependencies: [
+            .product(name: "VpadnSDKAdKit", package: "VpadnSDK-iOS-SPM"),
+        ]
+    ),
 ]
 ```
 
@@ -177,18 +185,28 @@ func application(_ application: UIApplication, didFinishLaunchingWithOptions lau
 # Usage Description
 ---
 
-Vpon SDK have the ability to deliver diverse ad experience. To display specific types of ads, below permission might be required:
-    
+Vpon SDK has the ability to deliver diverse ad experiences. Depending on the ad features your app supports, the following optional permissions in `Info.plist` may be relevant:
+
 ```xml
+<key>NSCalendarsWriteOnlyAccessUsageDescription</key>
+<string>Used when an ad saves a promotional event to your calendar.</string>
 <key>NSCalendarsUsageDescription</key>
-<key>NSCameraUsageDescription</key>
+<string>Used when an ad saves a promotional event to your calendar.</string>
 <key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
+<string>Used to deliver more relevant location-based ads when location access is already granted.</string>
 <key>NSLocationUsageDescription</key>
+<string>Used to deliver more relevant location-based ads when location access is already granted.</string>
 <key>NSLocationWhenInUseUsageDescription</key>
+<string>Used to deliver more relevant location-based ads when location access is already granted.</string>
 <key>NSPhotoLibraryUsageDescription</key>
+<string>Used when an ad saves a promotional image to your photo library.</string>
 ```
 
->**Note:** You might need to describe the usage of above permission when you submit your App to App Store after you finish Vpon SDK integration. For example, you might need to add the usage description of Calendar with: We might need to add some events to Calendar.
+>**Note:**
+>
+>* **Location:** Vpon SDK does not request location permission by itself. It only accesses device location if your app has already been granted location authorization by the user (you can disable this in `VponAdConfiguration.shared.locationManager.isEnable = false`).
+>* **Photo Library:** `NSPhotoLibraryUsageDescription` is optional and is only required if your app supports MRAID `storePicture` creatives that save an ad image to the photo library (write-only; the SDK does not read or upload user photos).
+>* **Calendar:** `NSCalendarsWriteOnlyAccessUsageDescription` (iOS 17+) and `NSCalendarsUsageDescription` (iOS 16 compatibility) are optional and are only used if an interactive ad triggers calendar event creation.
 
 <!-- 
 # App Transport Security
@@ -217,4 +235,4 @@ For more ad types, please refer to:
 [2]:{{ site.baseurl }}/ios/interstitial/
 [3]:{{ site.baseurl }}/ios/native/
 [4]:{{ site.baseurl }}/ios/mediation/
-[Advanced Setting]:{{ site.baseurl }}/ios/advanced/#audio
+[Advanced Setting]:{{ site.baseurl }}/ios/custom-request-params/#audio

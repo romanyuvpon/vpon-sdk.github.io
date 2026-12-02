@@ -76,6 +76,28 @@ VponAdAudioManager.shared.noticeApplicationAudioDidEnded()
 >**Note:** noticeApplicationAudioWillStart 及 noticeApplicationAudioDidEnded 不適用於透過 Mediation 串接 Vpon SDK 者。
 
 
+# 位置資料 {#location}
+---
+Vpon SDK 不會自行要求定位權限，只有在您的 App 已取得使用者的定位授權時才會使用裝置位置。若不希望 Vpon SDK 存取位置資料，請在初始化 SDK 時關閉 Location Manager：
+
+### Objective-C
+
+```objc
+VponAdConfiguration *config = VponAdConfiguration.shared;
+config.logLevel = VponLogLevelDefault;
+config.locationManager.isEnable = NO;
+[config initializeSdk];
+```
+
+### Swift
+
+```swift
+let config = VponAdConfiguration.shared
+config.logLevel = .default
+config.locationManager.isEnable = false
+config.initializeSdk()
+```
+
 # 自定義廣告請求參數 {#custeq}
 ---
 您可以在建立廣告請求時，選擇性地加入以下自定義的參數，讓 Vpon 可以用更精準的方式投放廣告
@@ -126,9 +148,6 @@ VponAdRequestConfiguration.shared.testDeviceIdentifiers = [ASIdentifierManager.s
 ---
 您可以透過 `setContentUrl` 及 `setContentData` 將頁面內容資訊透過 SDK 發給 Vpon
 
->**Note:** 此功能適用於 `Vpon SDK v5.1.1` 及以上版本
-
-
 ### Objective-C
 
 ```objc
@@ -157,11 +176,11 @@ request.setContentData(["key1": 1, "key2": true, "key3": "name", "key4": 123.31]
 
 若您是使用 AdMob / Google Ad Manager 來進行 Mediation，請確認您所使用的 SDK 及 Adapter 版本：
 
-* `Vpon SDK v5.6.0` 及以上版本
-* `Vpon AdMob Adapter v2.1.0` 及以上版本
+* `Vpon SDK v5.8.0` 及以上版本
+* `Vpon AdMob Adapter v2.2.1` 及以上版本（Swift Package Manager）
 
 
-若您串接的是橫幅廣告或是插頁廣告，請參考以下範例：
+橫幅廣告、插頁廣告與原生廣告都使用同一個 `Extras`（Objective-C 為 `GADExtras`）傳入資料，請參考以下範例：
 
 ### Objective-C
 
@@ -188,56 +207,7 @@ request.register(extra)
 // Set content page url and data with an array of key-value
 ```
 
-若您串接的是原生廣告，請留意您在設定自訂事件時所設置的 Label，並參考以下範例傳入對應資料：
 
-<img src="{{site.imgurl}}/AdMob_ContentLabel01.PNG" alt=""/>
-<!-- <img src="{{site.imgurl}}/AdMob_ContentLabel02.PNG" alt=""/> -->
-
-
-### Objective-C
-
-```objc
-GADRequest *request = [GADRequest request];
-GADCustomEventExtras *extra = [[GADCustomEventExtras alloc] init];
-[extra setExtras:@{
-        @"contentURL": @"https://www.google.com.tw/",
-        @"contentData": @{@"key1": @(1), @"key2": @(YES), @"key3": @"name", @"key4": @(123.31)}
-        } forLabel:@"vpon"];
-[request registerAdNetworkExtras:extra];
-// Set content page url and data with an array of key-value
-// forLabel string must be the same as the one you set for AdMob / GAM custom event
-```
-
-### Swift
-
-```swift
-import GoogleMobileAds
-
-let request = Request()
-let extra = CustomEventExtras()
-extra.setExtras(["contentURL": "https://www.vpon.com", "contentData": ["key1": "Admob", "key2": 1.2, "key3": true]], forLabel: "vpon")
-request.register(extra)
-// Set content page url and data with an array of key-value
-// forLabel string must be the same as the one you set for AdMob / GAM custom event
-```
-
-<!-- 
-# Location Manager
----
-
-```objc
-VpadnAdConfiguration *config = [VpadnAdConfiguration sharedInstance];
-config.logLevel = VpadnLogLevelDefault;
-config.locationManager.isEnable = NO;
-[config initializeSdk];
-```
-
-```swift
-let config = VpadnAdConfiguration.sharedInstance()
-config.logLevel = .default
-config.locationManger.isEnable = false
-config.initializeSdk()
-``` -->
 
 
 

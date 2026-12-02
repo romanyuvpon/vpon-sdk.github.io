@@ -69,8 +69,8 @@ request.addFriendlyObstruction(obstructView, purpose: .notVisible, description: 
 ## 透過 AdMob Mediation 的設定方式 {#admob}
 ---
 
-* 本介面適用於 `Vpon SDK v5.1.7` 及以上版本
-* 本介面適用於 `Vpon AdMob Adapter v2.0.2` 及以上版本
+* 本介面適用於 `Vpon SDK v5.8.0` 及以上版本
+* 本介面適用於 `Vpon AdMob Adapter v2.2.1` 及以上版本（Swift Package Manager）
 
 當 adview 因為被其它 view(s) 覆蓋住而造成無法成功送出 Impression 時，您會看到類似以下的 Log 提示您覆蓋住廣告的 view(s)：
 
@@ -79,7 +79,7 @@ request.addFriendlyObstruction(obstructView, purpose: .notVisible, description: 
 <VPON> [ERROR] [AD VIEWABILITY] 8a808182447617bf0144d414ff2a3db1: Visible ratio (40.00%) is not reach. Because: { OnScreen(100.00%) - Overlap(60.00%, <UIView: 0x10ec0d990; frame = (37.6667 465; 180 300); autoresize = RM+BM; layer = <CALayer: 0x283117a60>>) = 40.00%, }
 ```
 
-請先根據以上 Log，確認覆蓋住廣告的 view(s) 是否可以進行調整，如果確實無法修改，請確認該 view 在視覺上不會影響廣告展示 (alpha = 0, Hidden)，再參考以下範例，將該 view 設為 Friendly Obstruction。如果您請求的是橫幅廣告或插頁廣告：
+請先根據以上 Log，確認覆蓋住廣告的 view(s) 是否可以進行調整，如果確實無法修改，請確認該 view 在視覺上不會影響廣告展示 (alpha = 0, Hidden)，再參考以下範例，將該 view 設為 Friendly Obstruction。橫幅廣告、插頁廣告與原生廣告都使用同一個 `Extras`（Objective-C 為 `GADExtras`）：
 
 ### Objective-C
 
@@ -114,41 +114,6 @@ request.register(extra)
 // description: limit at 50 characters and characters contain only `A-z`, `0-9` or a space
 ```
 
-如果您請求的是原生廣告，請先參考[透過 AdMob 串接 Vpon Native Ad] 完成自訂事件設定，再參考以下範例，完成實作：
-
-### Objective-C
-
-```objc
-GADRequest *request = [GADRequest request];
-GADCustomEventExtras *extra = [[GADCustomEventExtras alloc] init];
-[extra setExtras:@{
-	@"friendlyObstructions": @[@{@"view": _obstructView, @"purpose": @(2), @"desc": @"not visible"}]
-} forLabel:@"Vpon"];
-[request registerAdNetworkExtras:extra];
-
-// friendlyObstructions: insert the obstruction view that will be set as Friendly Obstruction
-// purpose: define the purpose of Friendly Obstruction
-// description: limit at 50 characters and characters contain only `A-z`, `0-9` or a space
-```
-
-### Swift
-
-```swift
-import GoogleMobileAds
-
-let request = Request()
-let extra = CustomEventExtras()
-extra.setExtras([
-	"friendlyObstructions": [
-			["view": obstructView, "purpose": 2, "desc": "not visible"]
-		]
-	], forLabel: "Vpon")
-request.register(extra)
-
-// friendlyObstructions: insert the obstruction view that will be set as Friendly Obstruction
-// purpose: define the purpose of Friendly Obstruction
-// description: limit at 50 characters and characters contain only `A-z`, `0-9` or a space
-```
 
 設置完成後，請確認當廣告露出在頁面上並達到曝光標準後，有印出以下的 Log 代表廣告有成功曝光：
 
@@ -174,4 +139,3 @@ request.register(extra)
 [直接串接 Vpon SDK 的設定方式]: {{ site.baseurl }}/zh-tw/ios/addfriendlyobstruction/#vponsdk
 [透過 AdMob Mediation 的設定方式]: {{ site.baseurl }}/zh-tw/ios/addfriendlyobstruction/#admob
 [透過 AdMob 串接 Vpon Native Ad]: {{ site.baseurl }}/zh-tw/ios/mediation/admob/#customevent
-[透過 MoPub Mediation 的設定方式]: {{ site.baseurl }}/zh-tw/ios/addfriendlyobstruction/#mopub

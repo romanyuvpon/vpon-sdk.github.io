@@ -494,4 +494,4 @@ Fixed: show multiple banner
 * Fixed: interstitial Ad position error
 
 [SDK initialization]:{{site.baseurl}}/ios/integration-guide/#initial-sdk
-[Advanced]:{{site.baseurl}}/ios/advanced/#audio
+[Advanced]:{{site.baseurl}}/ios/custom-request-params/#audio
