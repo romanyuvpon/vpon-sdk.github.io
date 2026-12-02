@@ -10,7 +10,7 @@ lang:           "en"
 
 # Custom Ad Request Parameters
 ---
-Add the optional parameters below when setting up VpadnAdRequest to make Vpon deliver more ads precisely.
+Add the optional parameters below when setting up VponAdRequest to make Vpon deliver more ads precisely.
 
 
 ```java
@@ -74,8 +74,8 @@ HashMap<String, Object> contentData = new HashMap<>();
 contentData.put("key1", "Vpon");
 contentData.put("key2", 1.2);
 contentData.put("key3", true);
-bundle.putSerializable(AD_CONTENT_DATA, contentData);
-bundle.putSerializable(AD_CONTENT_URL, "https://www.vpon.com/zh-hant/");
+bundle.putSerializable(VpadnAdapter.AD_CONTENT_DATA, contentData);
+bundle.putSerializable(VpadnAdapter.AD_CONTENT_URL, "https://www.vpon.com/zh-hant/");
 builder.addNetworkExtrasBundle(VpadnAdapter.class, bundle);
 
 adLoader.loadAd(builder.build());
@@ -91,8 +91,8 @@ HashMap<String, Object> contentData = new HashMap<>();
 contentData.put("key1", "Vpon");
 contentData.put("key2", 1.2);
 contentData.put("key3", true);
-bundle.putSerializable(AD_CONTENT_DATA, contentData);
-bundle.putSerializable(AD_CONTENT_URL, "https://www.vpon.com/zh-hant/");
+bundle.putSerializable(VpadnAdapter.AD_CONTENT_DATA, contentData);
+bundle.putSerializable(VpadnAdapter.AD_CONTENT_URL, "https://www.vpon.com/zh-hant/");
 builder.addNetworkExtrasBundle(VpadnAdapter.class, bundle);
 
 adLoader.loadAd(builder.build());

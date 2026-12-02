@@ -15,7 +15,7 @@ Once you have your own Publisher Account, follow the instruction below to integr
 
 1. Import SDK to your project
 2. Import required 3rd-party Library
-3. Add com.vpadn.widget.VpadnActivity to your AndroidManifest.xml
+3. Check the Activity setting in your AndroidManifest.xml (VponAdActivity is declared by the SDK)
 4. Add required Permission to your AndroidManifest.xml
 5. Initialize SDK in your Application or MainActivity
 
@@ -83,41 +83,23 @@ Please check the build.gradle to see if the .jar / .aar file show in the depende
 
 # 3rd-party Library
 ---
-Vpon SDK start to import 3rd-party Library - Retrofit from `4.8.0`, please follow the steps below to import Retrofit:
+When integrating Vpon SDK via Gradle and Vpon's Maven repository, Gradle automatically resolves the SDK's transitive dependencies (such as `retrofit`, `kotlin-stdlib`, `kotlinx-coroutines-android`, `androidx.core:core-ktx`, `androidx.constraintlayout:constraintlayout`, and `com.google.android.gms:play-services-appset`). You do not need to declare them manually.
 
-1. Import Retrofit manually: [Download Retrofit here] and import the .jar file to your project.
-2. Import Retrofit with Maven: Please add the snippet below to your build.gradle in App-level to import Retrofit. 
+However, `play-services-ads-identifier` is declared as `compileOnly` by Vpon SDK. If your app does not already include it (e.g., via `play-services-ads`), add it to your app-level `build.gradle`:
 
-```xml
+```groovy
 dependencies {
-    implementation 'com.squareup.retrofit2:retrofit:2.6.2'
-    implementation 'org.jetbrains.kotlin:kotlin-stdlib:1.6.21'
-    implementation 'org.jetbrains.kotlinx:kotlinx-coroutines-android:1.6.4'
-
-    <!-- Import required Google Play Service -->
-    implementation 'com.google.android.gms:play-services-ads-identifier:17.0.0'
-    <!-- Import required dependency if you are using Vpon SDK v5.3.2 and above -->
-    implementation 'com.google.android.gms:play-services-appset:16.0.0'
+    // Required if your app does not already include Google Play Services Ads Identifier
+    implementation 'com.google.android.gms:play-services-ads-identifier:18.1.0'
 }
 ```
 
 
-# VpadnActivity
+# VponAdActivity
 ---
-Add com.vpadn.widget.VpadnActivity to your AndroidManifest.xml.
+Vpon SDK already declares `com.vpon.ads.VponAdActivity` in its own AndroidManifest.xml, and the manifest merger will merge it into your app automatically. You don't need to add it to your AndroidManifest.xml manually.
 
-```xml
-<!-- Please add below script if you're using SDK v5.0.2 or above-->
-<activity android:name="com.vpon.ads.VponAdActivity"
-android:configChanges="orientation|keyboardHidden|navigation|keyboard|screenLayout|uiMode|screenSize|smallestScreenSize"
-android:theme="@android:style/Theme.Translucent"
-android:hardwareAccelerated="true"/>
-```
-
-> **Note**: **EVERY** attribute is required!
-
-
-Since we started to support Video ads from Vpon SDK 4, we recommend that you can add the scripts below to your Activity which contain ads to accelerate hardward performance.
+We recommend that you can add the scripts below to your Activity which contain ads to accelerate hardware performance.
 
 ```xml
 <activity
@@ -207,4 +189,3 @@ For more ad types, please refer to:
 [2]:{{ site.baseurl }}/android/interstitial/
 [3]:{{ site.baseurl }}/android/native/
 [4]:{{ site.baseurl }}/android/mediation/
-[Download Retrofit here]: https://github.com/square/retrofit
