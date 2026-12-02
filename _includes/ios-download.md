@@ -29,4 +29,4 @@
 [4]: https://github.com/vpon-sdk/AdMobMediationAdapterVpadn-iOS-SPM
 [7]: https://github.com/vpon-sdk/Vpon-mobile-ios-examples/tree/master/FrameworkExample
 [8]: https://github.com/vpon-sdk/Vpon-mobile-ios-examples/tree/master/Mediation/AdMobExample
-[9]: https://github.com/vpon-sdk/Vpon-mobile-ios-examples/tree/master/Mediation/DFPExample
+[9]: https://github.com/vpon-sdk/Vpon-mobile-ios-examples/tree/master/Mediation/AdMobExample
